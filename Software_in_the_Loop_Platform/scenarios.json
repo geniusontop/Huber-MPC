@@ -1,0 +1,27 @@
+{
+ "seed": 462810, "trials": 1000, "tuning_seed": 3282, "tuning_trials": 200,
+ "beta_candidates":[0.025,0.03,0.04,0.06,0.1],
+ "base":{"jump":0.4},
+ "scenarios":{
+ "jump": {},
+ "spike":{"jump":0,"spike":1},
+ "double":{"jump":0,"spike":1,"burst":2},
+ "feedT":{"jump":0,"feedT":1.3},
+ "feedC":{"jump":0,"feedC":0.02},
+ "jacket":{"tau_j":2},
+ "slew":{"tau_j":2,"rate":0.12},
+ "sensor":{"tau_s":2},
+ "Tnoise":{"nt":0.005},
+ "Cnoise":{"nc":0.0001},
+ "bias":{"bias":0.005},
+ "transfer":{"ua":0.002},
+ "kinetic":{"kin":0.002},
+ "delay025":{"delay":0.25},
+ "delay1":{"delay":1},
+ "delay3":{"delay":3},
+ "delay6":{"delay":6},
+ "oldReading":{"lag":1},
+ "jitter":{"jitter":0.05},
+ "loss":{"loss":0.02},
+ "joint":{"tau_j":2,"tau_s":2,"rate":0.12,"nt":0.005,"nc":0.0001,"bias":0.005,"ua":0.002,"kin":0.002,"delay":1,"jitter":0.05,"loss":0.02,"feedT":0.25,"feedC":0.003}
+ }}

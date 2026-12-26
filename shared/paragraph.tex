@@ -1,0 +1,22 @@
+\paragraph{Competition for a common input budget.}
+For Theorem~\ref{budget} we set $m=2$, $a=1.9$, $P_0=0.5$ and
+$N=4$. We chose $\beta=0.025$ and $\delta=1.5$ to make
+$M_N=0.5013375>P_0$ while $R_f\simeq0.4435<P_0/(a-1)$.
+Thus both command images equal the entire budget ball.
+We tested the 6,328 starts $(i,j)/200$ with $i,j$ nonnegative
+integers and $i+j\le111$. We solved the constrained Huber plans by
+projected gradient and summed the geometric tails once the
+unconstrained quadratic predictions were inside the Huber thresholds
+and all predicted inputs were feasible.
+
+Huber recovered from 5,772 starts. The other 556 crossed
+$\|x\|_1=P_0/(a-1)$. Projected feedback recovered from all starts.
+Of the 5,772 common recoveries, 882 had different command sequences.
+In all 882, projection increased the squared norm of the first command
+but decreased total squared effort. Both totals decreased strictly
+in 782 cases, including 74 of the 474 starts where both laws
+exhausted the budget. We used a tolerance of $10^{-8}$. On common returns mean absolute effort fell from $5.1295$ to $5.0528$ and the mean squared total from $0.6858$ to $0.6557$.
+
+At $(\beta,\delta)=(0.08,0.75)$, $R_f\simeq0.8913>P_0/(a-1)$, so both basins equal the full open ball. Both laws recovered from every grid point. A future budget constraint had a positive Huber multiplier for 248 starts. Projection lowered squared effort in 756 cases, including 148 of these 248. Absolute efforts agreed throughout. S1 gives the parameter screen and three more settings.
+
+Figure~\ref{fjoint} illustrates the first setting. The initial states $(0.25,0.25)\tr$ and $(0.5,0)\tr$ both have $\ell_1$ norm $0.5$. Huber recovers only from the first. Projection recovers from both.

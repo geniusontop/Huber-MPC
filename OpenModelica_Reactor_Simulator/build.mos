@@ -1,0 +1,7 @@
+setCompiler("gcc");
+setCXXCompiler("g++");
+setCommandLineOptions("--fmiFlags=s:cvode --fmuRuntimeDepends=modelica");
+loadFile("CSTR.mo");
+getErrorString();
+buildModelFMU(CSTR,version="2.0",fmuType="cs",platforms={"static"});
+getErrorString();

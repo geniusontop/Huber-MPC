@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reactor laboratory · Software-in-the-loop</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;color:#193544;background:#eef3f4;--teal:#026861;--red:#a63d21}
+main,header>div{max-width:1430px;margin:auto;padding:0 3%}header{background:#122e3a;color:#fff}header>div,.flex,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div{padding-block:15px}header strong{font-size:18px;letter-spacing:-.5px}header span{color:#bbd2da}header .badge{background:#284550;color:#d2eeef}
+nav{padding:20px 0}h1,h2,p{margin:0}h1{font-size:25px;letter-spacing:-.8px}h2{font-size:16px;font-weight:650}.push{margin-left:auto}small,p,label{font-size:13px;color:#516c76}label{display:block}select,input,button,a{font:inherit;border:1px solid #bdccd1;border-radius:7px;padding:8px 11px;color:#193544;background:white}select,input{width:100%;display:block;margin:5px 0 12px;padding:7px 8px}input:disabled,select:disabled{opacity:.8}button,a{cursor:pointer;font-weight:600;text-decoration:none}button:hover,a:hover{background:#d9edeb}.accent{background:var(--teal);color:white;border-color:var(--teal)}.accent:hover{background:#024e49}button:disabled,a.off{opacity:.45;cursor:default;pointer-events:none}
+.layout{display:grid;grid-template-columns:275px minmax(0,1fr);gap:18px}.card,aside{background:white;border:1px solid #d9e3e5;border-radius:12px;padding:18px;min-width:0}aside{align-self:start}fieldset{margin:0;padding:0;border:none}aside h2{margin-bottom:12px}summary{font-weight:600;margin-bottom:10px;cursor:pointer}details,.rule{border-top:1px solid #dce5e7;padding-top:12px;margin-top:5px}.half{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fault input{margin:0;width:80px}.fault button{font-size:13px;flex:1}.fault{margin-top:8px}
+.badge{padding:5px 10px;border-radius:99px;background:#e3efee;color:#145b56;font-size:12px;font-weight:650}.monitor{display:grid;grid-template-columns:minmax(290px,37%) minmax(0,1fr);gap:16px}.vessel{background:linear-gradient(145deg,#fff,#f4f9f9)}.vessel svg{display:block;max-width:360px;margin:8px auto;width:100%;font-size:12px;fill:#3d5a64}dl{display:grid;margin:0;grid-template-columns:1fr auto;font-size:13px;gap:6px}dd{font-weight:600;margin:0;font-variant-numeric:tabular-nums}dt{color:#506770}
+canvas{display:block;width:100%;height:154px}.legend{display:flex;gap:14px;align-items:center;margin:8px 0;flex-wrap:wrap;font-size:12px}.legend span:before{content:'';display:inline-block;vertical-align:middle;width:18px;border-top:3px solid var(--teal);margin-right:6px}.legend span:nth-child(2):before{border-color:#c35c23}.legend span:last-child:before{border-top:2px dashed #73838a}
+.table{margin:16px 0;overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{text-align:right;font-size:13px;border-bottom:1px solid #e5edef;padding:9px}th{color:#496572;font-weight:500}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:650;color:var(--teal)}tr:nth-child(2) td:first-child,.bad,#msg{color:var(--red)}.bar{height:4px;background:#e2ebec;border-radius:2px;overflow:hidden;margin:12px 0}.bar div{height:100%;background:var(--teal)}footer{margin:10px 0 24px;color:#516c76;font-size:12px}
+@media(max-width:1080px){.layout{grid-template-columns:235px minmax(0,1fr)}.monitor{grid-template-columns:1fr}.vessel svg{max-width:260px}.vessel{display:grid;grid-template-columns:1fr 1fr;align-items:center}.vessel .flex{grid-column:1/-1}}
+@media(max-width:760px){.layout,.vessel{display:block}.vessel .flex{display:flex}aside{margin-bottom:14px}header .badge{display:none}nav>.push{margin-left:0}nav h1{width:100%}.card,aside{padding:13px}}
+</style></head><body>
+<header><div><svg width="28" height="28" fill="none" stroke="#8adfd5" stroke-width="2" viewBox="0 0 28 28"><rect x="5" y="5" width="18" height="21" rx="7"/><path d="M14 1v18m-5-1 10 2M2 1h5v6m14 16h6"/></svg><strong>Reactor laboratory</strong><span>OpenModelica · C++</span><div class="badge push">LOCAL &nbsp; / &nbsp; SOFTWARE-IN-THE-LOOP</div></div></header>
+<main><nav><h1>Closed-loop experiment</h1><span id="status" class="badge">Ready</span><button class="accent push" id="start">Start run</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button><a class="off" id="save" href="/run.csv" download="reactor.csv">Export CSV ↓</a></nav>
+<p role="alert" id="msg"></p><div class="layout"><aside><form id="setup"><fieldset id="options"><h2>Run settings</h2>
+<label>Primary controller<select id="a" name="a"></select></label><label>Comparison<select id="b" name="b"></select></label>
+<label>Execution<select name="pace" id="pace"><option value="fast">Accelerated · 150 ms</option><option value="wall">Wall clock · 13.55 s</option></select></label>
+<label>Starting event<select id="event" name="event"><option value="jump">Reactor temperature jump</option><option value="spike">Single sensor spike</option><option value="double">Two sensor spikes</option><option value="pulse">Feed temperature pulse</option><option value="feed_c">Feed concentration pulse</option><option value="none">No event</option></select></label>
+<div class="half"><label><span id="unit">Amplitude, K</span><input type="number" name="amp" id="amp" min="-4" max="4" step="any" value="0.12" required></label>
+<label>T noise ± K<input type="number" name="noise" min="0" max="1" value="0" step="any" required></label></div>
+<details><summary>Plant and link</summary><div class="half" id="params"></div></details></fieldset></form>
+<div class="rule"><label for="offset">Next sample spike, K</label><div class="flex fault"><input type="number" id="offset" required value="-1" step="any" min="-5" max="5"><button id="inject" disabled>Inject fault</button></div><p id="pending" style="margin-top:6px">Applied to both temperature readings.</p></div>
+</aside>
+<section><div class="monitor"><div class="card vessel"><div class="flex"><h2>Reactor</h2><span id="primary" class="badge push">Matched</span></div>
+<svg viewBox="0 0 330 247" role="img" aria-label="Stirred tank with feed at left, process outlet on right, cooling jacket and stirrer">
+<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 0 6Z" fill="#405c69"/></marker></defs>
+<path d="M59 97V184Q59 221 97 221H231Q269 221 269 184V97Z" fill="#b9dff0" stroke="#3b7b9c" stroke-width="2"/>
+<rect x="73" y="46" width="182" height="161" rx="27" fill="#fff" stroke="#254653" stroke-width="2.5"/>
+<path d="M75 98H253V179Q253 205 228 205H100Q75 205 75 179Z" fill="#c8e9df"/>
+<path d="M75 98H253" stroke="#118475" stroke-width="2"/>
+<g stroke="#405c69" stroke-width="3" fill="none" marker-end="url(#arr)"><path d="M8 33H105V78"/><path d="M254 99H320"/></g>
+<path d="M164 38V175M138 171L190 179" stroke="#335968" stroke-width="5"/><rect x="144" y="8" width="40" height="27" rx="4" fill="#385564"/>
+<text x="10" y="23">Feed</text><text x="277" y="88">Outlet</text><text x="164" y="242" text-anchor="middle">Cooling jacket</text>
+<path d="M225 46V123" stroke="#405c69" stroke-width="3"/><circle cx="225" cy="126" r="5" fill="#405c69"/>
+<rect x="95" y="111" width="120" height="47" rx="6" fill="#fff"/><text x="155" y="142" id="tank" text-anchor="middle" style="font-size:19px;font-weight:650;fill:#065c55">—</text>
+</svg>
+<dl id="details"></dl></div>
+<div class="card"><div class="flex"><h2>Reactor temperature, K</h2><small class="push" id="sample">0 / 100</small></div>
+<div class="legend"><span id="leg1"></span><span id="leg2"></span><span>Measured</span></div><canvas id="temp"></canvas>
+<div class="flex rule"><h2>Jacket command, K</h2><small class="push">Offset from 300 K</small></div><canvas id="cmd"></canvas>
+<p id="runtime"></p></div></div>
+<div class="card table"><div class="flex"><h2>Controller comparison</h2><small class="push">Latest sample · cumulative effort</small></div>
+<div class="bar"><div id="progress"></div></div><table><thead><tr><th>Controller</th><th>Return</th><th>Δ jacket, K</th><th>I₁, K min</th><th>I₂, K² min</th><th>Compute, µs</th><th>Round trip, µs</th></tr></thead><tbody id="summary"></tbody></table>
+<p style="margin-top:11px">Return requires both errors within 0.1 K and 0.001 mol/L at samples 91–100, with no detected 5 K excursion. Vessel readings show the primary loop at sampling. Jacket temperature is shown at interval end.</p></div>
+</section></div><footer>Each controller runs against its own reactor with the same disturbance sequence. Reset clears the session. Export first to keep your data.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), labels={Matched:'Matched',Retuned:'Retuned · same peak',Huber:'Huber',Physical:'Physical',OnlineHuber:'Huber · online',OnlineMatched:'Matched · online',OnlinePhysical:'Physical · online'};
+el('params').innerHTML=[['ua','UA shift, %',-5,5],['kin','k₀ shift, %',-5,5],['servo','Jacket lag, s',0,20],['sensor','Sensor lag, s',0,20],['delay','Delay, s',0,12],['loss','Loss, %',0,100],['cnoise','c noise ± mol/L',0,.01]].map(([n,l,min,max])=>'<label>'+l+'<input type="number" name="'+n+'" required min="'+min+'" max="'+max+'" value="0" step="any"></label>').join('');
+for(let i of ['a','b']){if(i==='b')el(i).add(new Option('None',''));for(let k in labels)el(i).add(new Option(labels[k],k))}
+el('b').value='Huber';
+el('event').onchange=()=>{let e=el('event').value, f=e==='feed_c';el('unit').textContent=f?'Δ mol/L':'Amplitude, K';el('amp').min=f?-.5:-4;el('amp').max=f?.5:4;el('amp').value=({jump:.12,pulse:.4,feed_c:.005,none:0})[e]??-1;el('amp').readOnly=e==='none'};
+const fmt=(n,d=3)=>Number.isFinite(n)?n.toFixed(d):'—';
+let state, note='', poll=0;
+function plot(id,sets,ref){
+ const canvas=el(id),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,px=window.devicePixelRatio;
+ canvas.width=w*px;canvas.height=h*px;ctx.scale(px,px);ctx.font='11px system-ui';
+ let traces=sets.flatMap((rows,i)=>(id==='temp'?['T','Tm']:['cmd']).map((k,j)=>({vals:rows.map(r=>r[k]),color:i?'#be541e':'#006d67',dash:j})));
+ let vals=[ref,...traces.flatMap(t=>t.vals)],mn=Math.min(...vals),mx=Math.max(...vals),pad=Math.max((mx-mn)*.12,.025);
+ mn-=pad;mx+=pad;let last=Math.max(10,state.k),x=k=>59+k*(w-79)/last,y=v=>10+(mx-v)/(mx-mn)*(h-38);
+ ctx.fillStyle='#526c76';ctx.strokeStyle='#dae4e7';ctx.textAlign='right';
+ for(let i=0;i<=4;i++){let v=mn+i*(mx-mn)/4;ctx.fillText(fmt(v,mx-mn>2?1:3),53,y(v)+3);ctx.beginPath();ctx.moveTo(x(0),y(v));ctx.lineTo(x(last),y(v));ctx.stroke()}
+ ctx.textAlign='center';for(let i=0;i<=4;i++){let k=Math.round(last*i/4);ctx.fillText(k,x(k),h-7)}
+ if(!state.k){ctx.fillStyle='#fff';ctx.fillRect(w/2-50,h/2-19,155,24);ctx.fillStyle='#667e88';ctx.fillText('Waiting for samples',w/2+24,h/2-4);return}
+ ctx.strokeStyle='#637d87';ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(x(0),y(ref));ctx.lineTo(x(last),y(ref));ctx.stroke();
+ for(let t of traces){ctx.strokeStyle=ctx.fillStyle=t.color;ctx.setLineDash(t.dash?[5,4]:[]);ctx.lineWidth=t.dash?1.4:2;ctx.beginPath();t.vals.forEach((v,k)=>{ctx.lineTo(x(k),y(v));if(id==='cmd')ctx.lineTo(x(k+1),y(v))});ctx.stroke();if(t.vals.length){ctx.beginPath();ctx.arc(x(t.vals.length-1),y(t.vals.at(-1)),2.7,0,7);ctx.fill()}}
+}
+function draw(s){
+ if(s.settings.a&&(!state||state.mode==='Ready')){
+    el('event').value=s.settings.event;el('event').onchange();
+    for(let [name,value] of Object.entries(s.settings))el('setup').elements[name].value=value;
+ }
+ state=s;let keys=Object.keys(s.rows),ready=s.mode==='Ready', paused=s.mode==='Paused',running=s.mode==='Running';
+ if(!keys.length)keys=[...new Set([el('a').value,el('b').value].filter(Boolean))];
+ let sets=keys.map(n=>s.rows[n]||[]),r=sets[0].at(-1)||{};
+ el('msg').textContent=note||s.msg;el('options').disabled=!ready;el('start').disabled=!ready&&!paused;el('pause').disabled=!running;el('inject').disabled=!running&&!paused;
+ el('start').textContent=paused?'Resume':'Start run';el('status').textContent=s.mode;el('pending').textContent=s.inject?'Queued '+s.inject+' K at next sample':'Applied to all active loops.';
+ el('save').className=s.k?'':'off';el('progress').style.width=s.k+'%';el('sample').textContent=s.k+' / 100';el('tank').textContent=fmt(r.T)+' K';el('primary').textContent=el('leg1').textContent=labels[keys[0]];el('leg2').hidden=!keys[1];el('leg2').textContent=labels[keys[1]];
+ el('runtime').textContent=((ready?el('pace').value==='wall':s.wall)?'Wall clock':'Accelerated')+' · Sample index · '+fmt(r.elapsed_s??0,1)+' s simulated';
+ el('details').innerHTML=[['Temperature target',fmt(s.ts)+' K'],['Measured T',fmt(r.Tm)+' K'],['Concentration',fmt(r.c,5)+' mol/L'],['Measured c',fmt(r.cm,5)+' mol/L'],['Jacket at interval end',fmt(r.jacket_end)+' K']].map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('');
+ el('summary').innerHTML=sets.map((a,i)=>{let z=a.at(-1)||{},ok=z.status==='ok';return '<tr><td>'+labels[keys[i]]+'</td><td class="'+(z.exit?'bad':'')+'">'+(!a.length?'—':z.exit?'Band exit':a.length===100?(z.streak>=10?'Returned':'Missed'):z.streak+' in band')+'</td><td>'+fmt(z.cmd)+'</td><td>'+fmt(z.I1)+'</td><td>'+fmt(z.I2)+'</td><td>'+(ok?fmt(z.compute_ns/1e3,2):'—')+'</td><td>'+(ok?fmt(z.rtt_ns/1e3,1):(z.status||'—'))+'</td></tr>'}).join('');
+ plot('temp',sets,s.ts);plot('cmd',sets,0);
+}
+async function refresh(){let seq=++poll;try{let s=await(await fetch('/state')).json();if(seq===poll)draw(s)}catch(e){el('msg').textContent='Session unavailable. '+e.message}}
+async function action(op){note='';const config=Object.fromEntries(new FormData(el('setup')));config.methods=[config.a,config.b].filter(Boolean);config.wall=config.pace==='wall';
+ try{let r=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...config,op,offset:el('offset').value})});note=(await r.json()).error||''}catch(e){note=e.message}refresh()}
+for(let k of ['pause','reset','inject','start'])el(k).onclick=()=>{if(k==='start'&&!el('setup').reportValidity())return;if(k==='inject'&&!el('offset').reportValidity())return;action(k)};
+el('setup').onsubmit=e=>e.preventDefault();el('setup').onchange=()=>draw(state);window.onresize=()=>draw(state);
+refresh();setInterval(refresh,500);
+</script></body></html>

@@ -1,0 +1,76 @@
+{
+  "compiler": "v1.28.0+cmake",
+  "open": {
+    "T_max": 1.4219392028280708e-06,
+    "T_rms": 5.980178651574731e-07,
+    "T_max_relative": 3.988149638189003e-09,
+    "c_max": 9.25206600221884e-09,
+    "c_rms": 4.031482970826078e-09,
+    "c_max_relative": 2.044269164456699e-08
+  },
+  "closed": {
+    "match": 24,
+    "samples": 1181,
+    "T_max": 0.0002898327418279223,
+    "T_rms": 1.659353009215285e-05,
+    "T_max_relative": 8.3777052863278e-07,
+    "c_max": 2.3257393508835378e-06,
+    "c_rms": 2.365486644919623e-07,
+    "c_max_relative": 4.27644191102861e-06
+  },
+  "checks": {
+    "stationary_T_K": 5.684341886080801e-13,
+    "stationary_c_mol_L": 3.941291737419306e-15,
+    "matrix_element_and_eigenvalue_abs": 2.3837124274450616e-08,
+    "extended_T_K": 7.292300097105908e-08,
+    "extended_c_mol_L": 4.82495710052433e-10,
+    "exit_intervals": 1.7763568394002505e-15,
+    "recovery_intervals": 0,
+    "effort_abs_K_min": 0.00013233492603137442,
+    "effort_squared_K2_min": 3.4001294563879014e-05,
+    "classification_match_required": true,
+    "common_sample_T_K": 0.0002898327418279223,
+    "common_sample_c_mol_L": 2.3257393508835378e-06
+  },
+  "refinement": {
+    "FMI 1e-11": {
+      "max_T": 0.00028396062293722935,
+      "max_c": 2.2785607901587568e-06,
+      "agreement": 24
+    },
+    "FMI 1e-09": {
+      "max_T": 0.04107438511704231,
+      "max_c": 0.0003299138230059562,
+      "agreement": 24
+    },
+    "RK4 12": {
+      "max_T": 6.30958275564808e-05,
+      "max_c": 5.069965384185693e-07,
+      "agreement": 24
+    },
+    "RK4 24": {
+      "max_T": 5.8721188906929456e-06,
+      "max_c": 4.7178560724780993e-08,
+      "agreement": 24
+    },
+    "RK4 48": {
+      "max_T": 2.212988590599707e-06,
+      "max_c": 1.777575997508052e-08,
+      "agreement": 24
+    }
+  },
+  "failed": [],
+  "grid": {
+    "cases": 4812,
+    "match": 4812,
+    "max_exit_shift_min": 8.881784197001252e-16,
+    "different_exit_step": 0,
+    "peak_diagnosis": {
+      "event": "pulse",
+      "law": "Huber",
+      "amp": 0.89,
+      "max_peak_shift_K": 0.00654879183406365,
+      "refined_peak_shift_K": 1.6093298825126112e-05
+    }
+  }
+}

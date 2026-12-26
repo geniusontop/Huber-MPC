@@ -1,0 +1,112 @@
+\subsection{A shared input budget}\label{shared}
+Consider $x^+=a x+u$ in $\R^m$, $m\ge2$, $a>1$, with $\U=\{u:\|u\|_1\le P_0\}$, $P_0>0$. Use \eqref{prob} with $B=C=R=I_m$, common weight $\beta$ and threshold $\delta$. Write $K=K_N$ and $M_N=\beta\delta S_N(a)$ for the scalar free gain and plateau. We compare Huber MPC with $u_Q(x)=-\Pi_{\U}(Kx)$. Projected feedback and projection onto an $\ell_1$ ball are established tools.\cite{projected,condat} Here the modes compete for the same input budget, so we compare sums of the largest state magnitudes.
+
+\begin{theorem}[Joint effort under a shared limit]\label{budget}
+Assume nominal dynamics and exact state measurements. Let $K>a-1$ and $mM_N\ge P_0$. Projected linear feedback coincides with the first move of quadratic MPC at the same horizon, weights and budget. Both policies have local gain $K$ and peak $\ell_1$ norm $P_0$. Projection attains the largest possible basin, $\|x\|_1<P_0/(a-1)$. It enlarges the Huber basin strictly if and only if $R_f<P_0/(a-1)$, with $R_f$ as in Lemma~\ref{gainbar}.
+
+Throughout the Huber basin, projection never increases $\sum_k\|u_k\|_1$. If $K\le a-1/a$, it also never increases $\sum_k\|u_k\|_2^2$ and strictly reduces this sum for different command sequences. The two command sets coincide exactly when $P_0\le M_N$. In that case strict basin enlargement implies both effort inequalities.
+\end{theorem}
+
+By symmetry, reflect and permute coordinates once so that $x_1\ge\cdots\ge x_m\ge0$. Write $c=-u$ and $s_+=\max(s,0)$. The projected correction is $q_i=(Kx_i-\tau)_+$, where $\tau$ is the least nonnegative threshold giving $\sum_i q_i\le P_0$. Since $0<t=a-K<1$, the successor $t x_i+\min(Kx_i,\tau)$ preserves the order and signs.
+
+Fix a state $x$ and optimal multipliers (prices) $\mu_j\ge0$ for the stage budgets, $0\le j<N$. They exist because zero input is strictly feasible. At fixed prices the Lagrangian separates into scalar problems with extra costs $\mu_j|u_j|$. Write $y_j(v)$ and $h_j(v)$ for the states and corrections from any scalar start $y_0=v\ge0$, including values absent from $x$. Subscripts $i,j$ denote the actual plan from $v=x_i$.
+
+\begin{budgetlemma}[Fixed prices]\label{budgeta}
+At fixed prices the states, corrections and marginal costs $\lambda_j$ below are continuous, nonnegative and nondecreasing in $v$.
+\end{budgetlemma}
+\begin{proof}
+As in Lemma~\ref{pieces}, the future value is even and convex, so $0\le y_{j+1}\le a y_j$. The differentiability argument in Lemma~\ref{pieces} still applies because $\mu_j|u_j|$ is independent of the incoming state. With $\lambda_j$ the derivative of the state cost plus future value at $y_{j+1}$, stationarity gives
+\[
+ h_j=(\lambda_j-\mu_j)_+,\qquad
+ \lambda_j=\beta\min(y_{j+1},\delta)+a\lambda_{j+1},\qquad \lambda_N=0 .
+\]
+The derivative $\lambda_j$ is continuous and nondecreasing in $y_{j+1}$ and vanishes at zero. Thus $y_{j+1}\mapsto y_{j+1}+h_j=a y_j$ increases strictly from zero to infinity. Inverting and composing these maps proves the assertion. In particular, Huber MPC preserves the coordinate order and signs.
+\end{proof}
+
+\begin{budgetlemma}[Positive prices and the slope bound]\label{budgetb}
+Positive prices form an initial segment. If $h_0(v)>0$, the correction stays positive throughout this segment. For every $v'\ge v\ge0$,
+\[
+ 0\le h_0(v')-h_0(v)\le K(v'-v).
+\]
+\end{budgetlemma}
+\begin{proof}
+Suppose $\mu_{j+1}>0$. Complementary slackness gives $\sum_i h_{i,j+1}=P_0$. If $\mu_j\le a\mu_{j+1}$, the recursion gives $h_{i,j}\ge a h_{i,j+1}$ for all $i$, exceeding the budget in total. Hence $\mu_j>a\mu_{j+1}$.
+
+Still assuming $\mu_{j+1}>0$, suppose a scalar start has $h_j>0$ but $h_{j+1}=0$. For each $i$ in $I=\{i:h_{i,j+1}>0\}$,
+\[
+ \lambda_{i,j+1}=\mu_{j+1}+h_{i,j+1}>\mu_{j+1}\ge\lambda_{j+1}.
+\]
+By Lemma~\ref{budgeta} this forces $x_i>v$ and $y_{i,j+1}\ge y_{j+1}$. Monotonicity gives $h_{i,j}\ge h_j>0$, so subtraction gives
+\[
+ h_{i,j}-h_j=\lambda_{i,j}-\lambda_j
+ \ge a(\lambda_{i,j+1}-\lambda_{j+1})\ge a h_{i,j+1}.
+\]
+Consequently $\sum_{i\in I}h_{i,j}\ge |I|h_j+aP_0>P_0$. Only actual coordinates enter this sum. The contradiction applies even to a scalar start outside the original list.
+
+For $h_0(v)>0$, take differences $\Delta$ between starts $v'$ and $v$ at the same prices. Both corrections are positive at every positive price, and $h_j=\lambda_j$ at zero prices. Hence $\Delta h_j=\Delta\lambda_j$ throughout. Set $\Delta h_N=0$. If $\Delta h_{j+1}\le K_{N-j-1}\Delta y_{j+1}$, then
+\[
+ \Delta h_j\le(\beta+aK_{N-j-1})(a\Delta y_j-\Delta h_j),
+ \qquad \Delta h_j\le K_{N-j}\Delta y_j
+\]
+by \eqref{gain}. Backward induction gives the claim. Continuity extends it to the endpoint of the initial interval where $h_0=0$, hence to every pair of starts.
+\end{proof}
+
+For quadratic MPC, use its own optimal budget multipliers and replace $\min(y_{j+1},\delta)$ by $y_{j+1}$ in Lemma~\ref{budgeta}. The price argument is unchanged and the slope induction gives equality whenever $h_0(v)>0$. The quadratic correction is unbounded as $v\to\infty$ since $h_0\ge\beta(av-h_0)-\mu_0$. By continuity it has the form $(Kv-\tau)_+$. A slack first budget forces every price to vanish, giving $\tau=0$. Otherwise the total correction fixes $\tau$ uniquely. This proves the projection formula for quadratic MPC.
+
+\begin{budgetlemma}[Ordered partial sums]\label{budgetc}
+Write $L_r(w)=\sum_{i=1}^r w_i$ in the fixed coordinate order. From the same initial state, $L_r(x_k^Q)\le L_r(x_k^H)$ for all $k$ and $1\le r\le m$.
+\end{budgetlemma}
+\begin{proof}
+For either correction $c$, the residual $z=Kx-c$ is nonnegative and nonincreasing in the coordinate index by Lemma~\ref{budgetb} with $h_0(0)=0$ or by $z_i=\min(Kx_i,\tau)$. For $\ell\ge r$,
+\[
+ \frac{L_r(z)}r\ge\frac{L_\ell(z)}\ell\ge\frac{K L_\ell(x)-P_0}{\ell}.
+\]
+Since $x^+=t x+z$, this gives
+\[
+ L_r(x^+)\ge t L_r(x)+r\max_{r\le\ell\le m}
+       \left(\frac{K L_\ell(x)-P_0}{\ell}\right)_+ .
+\]
+Projection attains equality. For a slack budget $z=0$. Otherwise, if $s$ corrections are positive, choose $\ell=\max(r,s)$. The first $\ell$ entries spend the entire budget, and either $\ell=r$ or the first $\ell$ residuals all equal $\tau$. The right side is nondecreasing in every partial sum. Induction over time proves the comparison.
+\end{proof}
+
+\begin{budgetlemma}[Cumulative effort]\label{budgetd}
+For the Huber and projected trajectories converging to zero from the same start, the partial sums in Lemma~\ref{budgetc} imply the stated effort bounds.
+\end{budgetlemma}
+\begin{proof}
+Both laws are linear near zero with ratio $t$, so the tails are geometric. Summing $c_k=a x_k-x_{k+1}$ gives
+\[
+ \sum_k\|u_k\|_1=\|x_0\|_1+(a-1)\sum_k L_m(x_k),
+\]
+which proves the first bound. For consecutive projected corrections $q,q'$ with thresholds $\tau,\tau'$, put $z=Kx-q$. Testing $a\tau$ at the next state gives $tq$, which spends at most $tP_0<P_0$, so $\tau'\le a\tau$. Since $Kx^+=tq+a z$ and $z_i=\tau$ wherever $q_i>0$,
+\[
+ d_i:=a q'_i-q_i=(at-1)q_i+a(a z_i-\tau')_+ .
+\]
+For $q_i=0$ this follows directly from $q_i^\prime=(a z_i-\tau^\prime)_+$. When $K\le a-1/a$, both terms are nonnegative and nonincreasing in $i$. For $e_k=x_k^H-x_k^Q$ at the second sample of this pair and $d_{m+1}=0$,
+\[
+ d\tr e_k=\sum_{r=1}^m(d_r-d_{r+1})L_r(e_k)\ge0.
+\]
+In the vector form of \eqref{energy} these are the cross terms. The squared-effort difference, Huber minus projection, is therefore at least $\sum_k\|c_k^H-c_k^Q\|_2^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{budget}]
+Both local gains follow from \eqref{gain}. Projection covers $\U$. By Theorem~\ref{range}, the Huber image is the projection of $[-M_N,M_N]^m$ onto $\U$. The diagonal attains the full budget since $mM_N\ge P_0$. The cube contains $\U$ when $P_0\le M_N$. Otherwise Huber cannot issue $P_0e_1$, since projection only decreases coordinate magnitudes.
+
+For $s=\|x\|_1$, projection gives $s^+=as-\min(Ks,P_0)$. The scalar argument of Theorem~\ref{recovery} gives the stated open ball, and $s^+\ge as-P_0$ excludes all other points for every admissible policy. Huber spends $\min(P_0,\sum_i g_N(x_i))$ at the first step. Along the unconstrained optimal prediction, Lemma~\ref{clip} gives $|(u_{j+1})_i|\le |(u_j)_i|/a$ for each coordinate $i$ and consecutive moves $j,j+1$. Thus feasibility of the first move implies feasibility of the whole plan. If the first move violates the budget, a slack initial constraint in the constrained optimum would force all prices to vanish by Lemma~\ref{budgetb}, contradicting infeasibility of the free plan.
+
+Concavity and $g_N(0)=0$ give $\sum_i g_N(x_i)\ge g_N(s)$. Hence $s^+\le as-\min(P_0,g_N(s))$, an increasing function of $s$, with equality on each coordinate axis. By \eqref{radii} the largest open $\ell_1$ ball centered at zero inside the Huber basin has radius $\min(R_f,P_0/(a-1))$. This proves the enlargement criterion. The basin can extend beyond this ball. On the diagonal $x_i=s/m$, symmetry gives each coordinate the scalar law with cap $P_0/m$, so recovery holds exactly for $s<\min(mR_f,P_0/(a-1))$.
+
+Lemmas~\ref{budgetc} and~\ref{budgetd} give the effort bounds. When $P_0\le M_N$, strict enlargement gives unequal scalar radii on the axis, so Lemma~\ref{gainbar} yields $K<a-1/a$.
+\end{proof}
+
+\emph{Equal peaks and different command sets.} Take two copies of the example in Section~\ref{sharp}, replacing the individual limits $U=6$ by a single budget $P_0=8$. Both laws attain $\|u\|_1=8$, but Huber can allocate at most six to one coordinate. Projection adds $(7,0)\tr$ to the basin, yet the squared-effort reversal persists at $(3,0)\tr$. Here $K=28/17>3/2$. Strict enlargement alone cannot replace the gain condition when the command sets differ.
+
+\emph{Unequal thresholds and identical command sets.} Let $a=2$, $N=1$, $\beta=5/2$, $P_0=1$ and $(\delta_1,\delta_2)=(1,0.411)$. Both laws have gain $K=10/7<3/2$ and command set $\U$. Projection covers $\U$ directly. For Huber, the box in Theorem~\ref{range} contains $\U$ since each plateau $\beta\delta_i$ exceeds one.
+
+Write $s=\|x\|_1$. The unconstrained Huber corrections have magnitudes $\min(K|x_i|,\beta\delta_i)$. If $Ks\le1$, they sum to $Ks$. If $Ks>1$, their sum exceeds one. Indeed, either the sum is $Ks$ or at least one component reaches a plateau above one. The budget then binds. Stationarity gives $u_ix_i\le0$ and $|u_i|\le K|x_i|$. Since $K<2$, each state coordinate retains its sign. Both laws therefore give $s^+=2s-\min(Ks,1)$. Both basins are $s<1$, and the cumulative absolute efforts agree there.
+
+At $(0.55,0.41)\tr$, projection gives the correction $(0.6,0.4)\tr$. The Huber correction $(0.605,0.395)\tr$ satisfies stationarity with price $0.6325$. The successive norms are $0.96,0.92,0.84,0.68$, followed by a linear tail with ratio $4/7$. From the Huber successor $(0.495,0.425)\tr$, projection gives $(0.44,0.40)\tr$ as the next state. The following state is $(123/350,23/70)\tr$, after which the budget is slack. These last two states lie below their respective thresholds, so Huber uses the projection formula from the second move on. Both corrections stay positive componentwise. Hence half the difference of the state coordinates contracts by $4/7$ after the first move, starting at $0.04$ for projection and $0.035$ for Huber. Since the correction sums agree at every step, the squared effort of projection minus that of Huber is
+\[
+ 2(0.1^2-0.105^2)+\frac{2K^2}{1-(4/7)^2}(0.04^2-0.035^2)
+ =\frac{49}{220000}>0 .
+\]
+Thus unequal thresholds can reverse the squared-effort ordering despite the gain bound and equal command sets. The basins coincide, so this example does not test strict enlargement.

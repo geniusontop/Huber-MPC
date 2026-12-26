@@ -1,0 +1,7 @@
+.venv/
+.tools/
+.omc/
+.fmu/
+build/
+__pycache__/
+*.pyc

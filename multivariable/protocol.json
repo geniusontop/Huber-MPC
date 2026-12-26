@@ -1,0 +1,9 @@
+{
+  "N": 4, "output_scales": [0.1, 2.0], "delta": 0.5, "steps": 30,
+  "tol_B_T": [0.02, 0.5], "tail_intervals": 5,
+  "grid_width": 41, "initial_B_T_span": [0.2, 6.0], "spike_B_T_span": [0.4, 12.0],
+  "seed": 20713, "trials_per_case": 1000, "feed_range": [100.0, 115.0], "pulse_intervals": 10,
+  "measurement_noise_halfwidths": [0.002, 0.002, 0.05, 0.05],
+  "solver_fixed_point_tolerance": 1e-11,
+  "verification_seed": 712
+}

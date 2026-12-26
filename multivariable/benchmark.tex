@@ -1,0 +1,32 @@
+\subsection{A two-input test of command matching}
+We simulated the nonlinear four-state reactor of Chen et al.\cite{chen}
+at a dilution rate of $14.19$~h$^{-1}$ and cooling duty of $-1113.5$~kJ/h, sampling every 20~s.
+We scaled deviations in product concentration and reactor temperature by
+$0.1$~mol/L and $2$~K and input deviations by $16$~h$^{-1}$ and
+$4500$~kJ/h, respectively. The four sampled poles are stable (largest modulus $0.927$). This example tests the limits of matching the command set outside both Theorems~\ref{lift} and~\ref{budget}. The local linear predictor used all four measured states and a horizon of $N=4$.
+In scaled coordinates, we set $R=I_2$, $q_1=q_2=1$ and $\delta_1=\delta_2=0.5$.
+The dilution rate ranged from $3$ to $35$~h$^{-1}$ and the cooling duty from $-9000$ to $0$~kJ/h.
+
+Let $K_0$ be the first unconstrained quadratic gain and
+$Z=-B\tr F\tr D$ in the notation of Theorem~\ref{range}. We tested
+$\Pi_{\U}(\Pi_Z(-K_0 z))$ using Euclidean projections.
+Both $K_0$ and $FB$ have rank two. Thus $-K_0z$ covers the plane,
+and the projections preserve the gain near zero since both sets
+contain zero in their interiors. The image is exactly $\Pi_{\U}(Z)$,
+which equals the Huber image by invertibility of the sampled state matrix.
+
+On a uniform $41\times41$ grid of initial product and temperature
+offsets in $[{-}0.2,0.2]$~mol/L and $[{-}6,6]$~K with other states
+nominal, each controller returned from 1,385 of the 1,681 points.
+Both returned from 1,356 points. Huber alone returned from 29 and
+projection alone from another 29 (Figure~\ref{fimpl}(b)).
+Return required errors within $0.02$~mol/L and $0.5$~K at samples 26--30.
+On 824 of the 1,356 common returns, projection increased cumulative
+squared scaled input by more than $10^{-8}$.
+Across three further sets of 1,000 paired trials with feed pulses,
+sensor noise and nominal or perturbed kinetics and enthalpies,
+projection lowered mean integrated absolute temperature error but
+increased mean product error in the same metric and both mean effort
+sums. Supporting Information gives the protocol and quadratic baselines.
+Matching the joint command set therefore gives no empirical basis
+for extending the scalar ordering to this plant.

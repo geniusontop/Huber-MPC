@@ -1,0 +1,10 @@
+{
+ "seed":3824917,
+ "trials":2000,
+ "scenarios":{
+   "jump":{"jump":0.4},
+   "noisy":{"jump":0.4,"nt":0.005,"nc":0.0001},
+   "jacket":{"jump":0.4,"tau_j":2},
+   "spike":{"jump":0,"spike":1}
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "seed":7543218,
+ "trials":2000,
+ "bound":0.1671125,
+ "scenarios":{
+   "transfer":{"ua":0.002},
+   "kinetic":{"kin":0.002},
+   "joint":{},
+   "bias":{"bias":0.005},
+   "jump":{},
+   "spike":{"jump":0,"spike":1}
+ }
+}

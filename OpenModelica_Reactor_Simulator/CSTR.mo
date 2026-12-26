@@ -1,0 +1,50 @@
+model CSTR
+  // Time base in seconds. Explicit numerical units given for L and g.
+  parameter Real volume = 100 "L";
+  parameter Real qv = 100/60 "L/s";
+  parameter Real rho = 1000 "g/L";
+  parameter Real cp = 0.239 "J/(g K)";
+  parameter Real release = 50000 "J/mol";
+  parameter Real gas = 8.314 "J/(mol K)";
+  parameter Real activation = 72750 "J/mol";
+  parameter Real freq = 7.2e10/60 "1/s";
+  parameter Real conductance = 50000/60 "J/(s K)";
+  parameter Real T0 = 350.0754078282178 "K";
+  parameter Real c0 = 0.498885472298941 "mol/L";
+  parameter Real ua = 1 "Conductance multiplier";
+  parameter Real kin = 1 "Rate prefactor multiplier";
+  parameter Real tau_j = 0 "Jacket servo time constant in s. Zero bypasses servo";
+  parameter Real tau_s = 0 "Measurement time constant in s. Zero bypasses filters";
+  parameter Real rate = 1e6 "Maximum servo speed in K/s";
+  input Real u(start=0) "Requested jacket deviation in K";
+  input Real feed_t(start=0) "K offset";
+  input Real feed_c(start=0) "mol/L offset";
+  input Real err_t(start=0) "Temperature readout error in K";
+  input Real err_c(start=0) "Concentration readout error in mol/L";
+  output Real T(start=T0,fixed=true) "K";
+  output Real c(start=c0,fixed=true) "mol/L";
+  output Real jacket "K";
+  output Real T_m "K";
+  output Real c_m "mol/L";
+  output Real Tdot "K/s";
+  output Real cdot "mol/(L s)";
+  Real request "K";
+  Real J(start=300,fixed=true) "K";
+  Real Tfilt(start=T0,fixed=true) "K";
+  Real cfilt(start=c0,fixed=true) "mol/L";
+  Real reacted "mol/s";
+equation
+  request = 300 + min(5, max(-5, u));
+  der(J) = if tau_j > 0 then min(rate, max(-rate,(request-J)/tau_j)) else 0;
+  jacket = if tau_j > 0 then J else request;
+  reacted = volume * c * kin * freq * exp(-activation/(gas*T));
+  volume * der(c) = qv * (1 + feed_c - c) - reacted;
+  rho * cp * volume * der(T) = qv * rho * cp * (350 + feed_t - T)
+                              + release * reacted + ua * conductance * (jacket - T);
+  der(Tfilt) = if tau_s > 0 then (T-Tfilt)/tau_s else 0;
+  der(cfilt) = if tau_s > 0 then (c-cfilt)/tau_s else 0;
+  T_m = (if tau_s > 0 then Tfilt else T) + err_t;
+  c_m = (if tau_s > 0 then cfilt else c) + err_c;
+  Tdot = der(T);
+  cdot = der(c);
+end CSTR;

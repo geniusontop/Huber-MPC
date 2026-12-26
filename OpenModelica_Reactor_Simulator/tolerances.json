@@ -1,0 +1,16 @@
+{
+    "scope": "Set before cross-platform comparisons. Hard checks apply to three stationary points over 5 intervals, target linearization, four open-loop profiles over up to 3 intervals, and 24 signed unit-event cases (nominal 24 RK4 substeps and FMI tol=1e-11).",
+    "stationary_T_K": 1e-6,
+    "stationary_c_mol_L": 1e-8,
+    "matrix_element_and_eigenvalue_abs": 0.00002,
+    "common_sample_T_K": 0.001,
+    "common_sample_c_mol_L": 0.00001,
+    "exit_intervals": 0.041666666667,
+    "recovery_intervals": 1,
+    "effort_abs_K_min": 0.001,
+    "effort_squared_K2_min": 0.001,
+    "classification_match_required": true,
+    "extended_T_K": 0.001,
+    "extended_c_mol_L": 0.00001,
+    "additional": "Grid and refinement scans are diagnostic, retaining differences and near-boundary classifications without tuning."
+}

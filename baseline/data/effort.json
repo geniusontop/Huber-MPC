@@ -1,0 +1,21 @@
+{
+  "Huber": {
+    "sum_abs_x": 4.569095977774434,
+    "sum_abs_u": 4.39218637999699,
+    "sum_sq_u": 0.6636821620233992
+  },
+  "Matched": {
+    "sum_abs_x": 4.05389858357927,
+    "sum_abs_u": 3.928508725221343,
+    "sum_sq_u": 0.5520442766822321
+  },
+  "savings_percent": {
+    "sum_abs_x": 11.275696476967257,
+    "sum_abs_u": 10.55687565735689,
+    "sum_sq_u": 16.820986268609573
+  },
+  "stable": 2149,
+  "cap_checks": 10745,
+  "strict_parameters": 496,
+  "effort_pairs": 3472
+}

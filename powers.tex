@@ -1,0 +1,73 @@
+\subsection{The exact range of effort powers}\label{powers}
+The gain test for the two prescribed laws also gives a minimum-effort result for a larger class of inputs.
+
+\begin{theorem}[Sharp gain criterion for cumulative effort]\label{power}
+Under nominal dynamics and exact state measurements, let $a>1$ and let the distinct scalar laws $g_H$ and $g_Q$ in \eqref{envelope} and \eqref{matched} have the same peak $M$ and local gain $a-1<K<a$. For each real $p>1$,
+\begin{equation}
+ \left[J_p(g_Q;x)\le J_p(g_H;x)\quad\forall\,|x|<\RH\right]
+ \quad\Longleftrightarrow\quad a(a-K)^{p-1}\ge1 .
+ \label{powercriterion}
+\end{equation}
+Equivalently, $K\le a-a^{-1/(p-1)}$. Under this condition, the inequality is strict whenever the command sequences differ.
+
+More generally, take any $p\ge1$, $a-1<K<a$ and $M>0$. If $a(a-K)^{p-1}\ge1$, then for each $|x_0|<M/(a-1)$ the law $u_k=-\sat_M(Kx_k)$ generates the unique input sequence minimizing $\sum_k |u_k|^p$ subject to
+\[
+ x_{k+1}=ax_k+u_k,\qquad x_k\to0,\qquad |u_k|\le\min\{K|x_k|,M\}.
+\]
+
+\end{theorem}
+\begin{proof}
+\emph{Sufficiency for bounded corrections.}
+The matched law is feasible on the stated interval by the scalar argument of Theorem~\ref{recovery}. Take any feasible trajectory. Reflect it if necessary so $x_0=x\ge0$. Then $x_{k+1}\ge ax_k-g_Q(x_k)\ge0$ by induction. The matched successor map is increasing, so $e_k=x_k-x_k^Q\ge0$. Let $q_k=g_Q(x_k^Q)$ and $t=a-K$. For $p>1$, applying the tangent inequality for $|v|^p$ at $q_k$ to the signed correction $-u_k$ and using $-u_k-q_k=ae_k-e_{k+1}$ gives
+\[
+ \sum_{k=0}^{n-1}(|u_k|^p-q_k^p)\ge
+ p\sum_{k=1}^{n-1}(a q_k^{p-1}-q_{k-1}^{p-1})e_k
+ -p q_{n-1}^{p-1}e_n .
+\]
+The last term vanishes since $e_n\to0$ and $q_k\le M$. As in Theorem~\ref{effort}, $q_k\ge t q_{k-1}$, so the sum on the right is nonnegative if $at^{p-1}\ge1$. If a correction differs, strict convexity adds a fixed positive remainder to this lower bound for every $n$ beyond that sample.
+
+For $p=1$, use $|u_k|\ge-u_k$ to bound the left side below by $(a-1)\sum_{k=1}^{n-1}e_k-e_n$. If the inputs first differ at $k$, then $e_{k+1}>0$. Thus the minimizing sequence is unique in both cases. On the Huber basin the Huber trajectory is feasible by Theorem~\ref{recovery} and \eqref{envelope}.
+
+\emph{Necessity for the Huber law.}
+Let $b=\delta z_b$ be the first positive breakpoint of the free Huber law. If $b\ge M/K$, clipping makes the laws identical. Thus $b<M/K$, and $g_H(b)=Kb>(a-1)b$ gives $b<\RH$. For $x$ just above $b$, write $\varepsilon=Kx-g_H(x)>0$. Both successors $tx$ and $tx+\varepsilon$ tend to $tb<b$ as $x\downarrow b$. Hence both trajectories follow the common linear law from the next step. Summing the two geometric tails gives
+\[
+ J_p(g_H;x)-J_p(g_Q;x)=(Kx-\varepsilon)^p-(Kx)^p+
+ \frac{K^p}{1-t^p}\big[(tx+\varepsilon)^p-(tx)^p\big].
+\]
+After division by $\varepsilon$, the limit as $x\downarrow b$ is
+$p(Kb)^{p-1}(at^{p-1}-1)/(1-t^p)$. A negative limit contradicts the comparison.
+\end{proof}
+
+Since $0<a-K<1$, taking logarithms in \eqref{powercriterion} and including $p=1$ gives the exact range for a fixed pair of distinct laws,
+\[
+ 1\le p\le p_{\rm crit},\qquad
+ p_{\rm crit}=1+\frac{\log a}{-\log(a-K)} .
+\]
+Every strict enlargement gives $p_{\rm crit}>2$ by Lemma~\ref{gainbar}. There is no uniform positive gap above two.
+
+\paragraph{Why the universal range ends at two.}
+Fix any $a>1$, let $\delta=1$, $U=a$ and choose $\beta_N=(a-1)/(2S_N(a))$ for all stages of each horizon $N$. Then $C_N=(a-1)/2$. Dropping the intermediate quadratic state costs gives a lower bound on the local value coefficient $aK_N$. Indeed, for $x_N=a^Nx+h\tr u$ with $h=(a^{N-1},\ldots,1)\tr$, minimizing $\|u\|^2+\beta_N x_N^2$ gives $u=-\beta_N h x_N$. Hence
+\[
+ a^2-1>aK_N\ge
+ \frac{\beta_N a^{2N}}{1+\beta_N S_N(a^2)}
+ =\left[\frac{a^{-2N}}{\beta_N}+\frac{1-a^{-2N}}{a^2-1}\right]^{-1}
+ \longrightarrow a^2-1,
+\]
+where the strict upper bound follows from the trial trajectory in Lemma~\ref{gainbar}. Thus $K_N\to a-1/a$. For large $N$, $K_N>a-1$ and $U>M_N$, so Lemma~\ref{gainbar} gives strict enlargement. Yet $p_{\rm crit}\to2$, and \eqref{powercriterion} gives a reversal for any fixed $p>2$ once $N$ is large enough.
+
+For example, take $a=6$, $N=2$, $\beta=2/3$, $\delta=1$ and $U=5$. The envelope has lines $(1356/241)x$, $12(x+1)/5$ and $14/3$. Here $\RH=12/13<14/15=\RQ$. At $x=3/4$ the corrections $21/5$ and $1017/241$ lead to states $3/10$ and $135/482$, respectively. Summing the linear tails with ratio $90/241$ gives
+$J_3(g_H;x)-J_3(g_Q;x)=-37848168/331713025$.
+
+\begin{gaincorollary}[Minimum effort under peak and gain bounds]\label{gainopt}
+Let $a>1$, $a-1<K<a$, $M>0$ and $p>1$. For $|x_0|<M/(a-1)$, the unique sequence minimizing $\sum_k|u_k|^p$ subject to $x_{k+1}=ax_k+u_k$, $x_k\to0$ and $|u_k|\le\min\{K|x_k|,M\}$ satisfies
+\[
+ u_k^*=-\sat_M\bigl(\min\{K,K_p^*\}x_k\bigr),\qquad K_p^*=a-a^{-1/(p-1)} .
+\]
+\end{gaincorollary}
+\begin{proof}
+If $K\le K_p^*$, Theorem~\ref{power} applies directly. For $K>K_p^*$, it suffices to consider inputs of finite effort. The matched law is feasible and its inputs eventually decay geometrically. First omit both bounds and write $c_k=-u_k$ and $t_*=a^{-1/(p-1)}$. In the classical minimum-effort problem,\cite{min} $x_n\to0$ implies $a^{-n}x_n\to0$, hence $x_0=\sum_{k\ge0}a^{-k-1}c_k$. H\"older's inequality gives $|x_0|\le\|(a^{-k-1})_{k\ge0}\|_{p/(p-1)}\|c\|_p$. Equality requires $c_k$ proportional to $t_*^k$. The identity then yields $c_k=K_p^*x_0t_*^k$ and $x_k=t_*^kx_0$.
+
+Now impose the peak constraint $|u_k|\le M$. Take $x_0\ge0$ by symmetry. The clipped law with gain $K_p^*\in(a-1,a)$ converges by Theorem~\ref{recovery}. Apply the tangent inequality in Theorem~\ref{power} with $q_k$ its correction and $e_k$ the competing state minus the clipped state. If $q_{k-1}<M$, then $q_k=t_*q_{k-1}$, so the coefficient of $e_k$ vanishes. Otherwise $q_k\ge t_*q_{k-1}$ gives a nonnegative coefficient. Then $q_i=M$ for $i<k$ by monotone decay, so $e_k=\sum_{i<k}a^{k-1-i}(M+u_i)\ge0$ for every competitor obeying the peak. The terminal term vanishes by convergence. Strict convexity gives uniqueness. This optimizer also satisfies the gain bound since $K>K_p^*$.
+\end{proof}
+
+When $\RH<\RQ$, retuning to $K_*=K_2^*=a-1/a$ at the same peak minimizes squared effort under the peak constraint alone. It also reduces absolute effort for different sequences. Indeed, $K_*>K$ by Lemma~\ref{gainbar}, so the new correction dominates both original laws for $x\ge0$. The trajectory comparison in Theorem~\ref{recovery} and the absolute-sum identity in Theorem~\ref{effort} apply. The higher gain can amplify small measurement errors. These comparisons assume nominal recovery with exact measurements.

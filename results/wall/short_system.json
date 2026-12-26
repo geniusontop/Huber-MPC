@@ -1,0 +1,19 @@
+{
+  "cpu": "Intel(R) Core(TM) i7-6820HQ CPU @ 2.70GHz",
+  "logical": 8,
+  "physical": 4,
+  "ram_bytes": 33540702208,
+  "os": "Ubuntu 22.04.5 LTS",
+  "kernel": "6.8.0-149-generic",
+  "python": "3.12.16",
+  "timer": 1e-09,
+  "gcc": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "openmodelica": "v1.28.0+cmake",
+  "libraries": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "psutil": "7.2.2",
+    "pillow": "13.0.0"
+  }
+}
